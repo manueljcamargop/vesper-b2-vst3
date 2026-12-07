@@ -1,4 +1,5 @@
 build/
+dist/
 cmake-build-*/
 third_party/JUCE/
 .DS_Store

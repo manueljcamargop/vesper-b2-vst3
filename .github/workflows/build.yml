@@ -40,6 +40,12 @@ jobs:
       - name: Run DSP & Sample Integrity Tests
         run: ctest --test-dir build -C Release --output-on-failure
 
+      - name: Package Linux .deb and .tar.gz installers
+        if: runner.os == 'Linux'
+        run: |
+          chmod +x scripts/make-deb.sh
+          ./scripts/make-deb.sh
+
       - name: Upload built plugin artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -48,3 +54,4 @@ jobs:
             build/VesperB2_artefacts/Release/VST3/
             build/VesperB2_artefacts/Release/Standalone/
             build/VesperB2_artefacts/Release/AU/
+            dist/
