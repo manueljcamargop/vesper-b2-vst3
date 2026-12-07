@@ -3,8 +3,12 @@ name: Build Vesper B-2 VST3 & Tests
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -46,12 +50,57 @@ jobs:
           chmod +x scripts/make-deb.sh
           ./scripts/make-deb.sh
 
+      - name: Package Windows zip
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/win-stage | Out-Null
+          Copy-Item -Recurse "build/VesperB2_artefacts/Release/VST3/Don-Key Organ B-2.vst3" dist/win-stage/
+          Copy-Item "build/VesperB2_artefacts/Release/Standalone/Don-Key Organ B-2.exe" dist/win-stage/ -ErrorAction SilentlyContinue
+          Copy-Item LICENSE, CREDITS.md, README.md dist/win-stage/
+          Compress-Archive -Path dist/win-stage/* -DestinationPath dist/DonKeyOrganB2-Windows-x64.zip -Force
+
+      - name: Package macOS zip
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p dist/mac-stage
+          cp -R "build/VesperB2_artefacts/Release/VST3/Don-Key Organ B-2.vst3" dist/mac-stage/
+          cp -R "build/VesperB2_artefacts/Release/AU/Don-Key Organ B-2.component" dist/mac-stage/ || true
+          cp -R "build/VesperB2_artefacts/Release/Standalone/Don-Key Organ B-2.app" dist/mac-stage/ || true
+          cp LICENSE CREDITS.md README.md dist/mac-stage/
+          ditto -c -k --sequesterRsrc --keepParent dist/mac-stage dist/DonKeyOrganB2-macOS-Universal.zip
+
       - name: Upload built plugin artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.name }}
           path: |
-            build/VesperB2_artefacts/Release/VST3/
-            build/VesperB2_artefacts/Release/Standalone/
-            build/VesperB2_artefacts/Release/AU/
-            dist/
+            dist/*.deb
+            dist/*.tar.gz
+            dist/*.zip
+
+  publish-release:
+    name: Publish Multi-Platform Release
+    needs: [ build ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -lh release-files/
+          gh release create "${GITHUB_REF_NAME}" release-files/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Don-Key Organ B-2 ${GITHUB_REF_NAME} (Linux .deb, Windows & macOS)" \
+            --notes "Instaladores oficiales de **Don-Key Organ B-2 ${GITHUB_REF_NAME}** (Hammond B-2 Open Source, GPLv3 + muestras CC0-1.0) por **Manuel Camargo — Don-Key Plugins**:
+
+          - **Linux (Debian/Ubuntu/Mint):** \`don-key-organ-b2_1.0.0_amd64.deb\` (\`sudo apt install ./don-key-organ-b2_1.0.0_amd64.deb\`) y \`DonKeyOrganB2-Linux-x64.tar.gz\`
+          - **Windows x64:** \`DonKeyOrganB2-Windows-x64.zip\` (VST3 + Standalone)
+          - **macOS Universal:** \`DonKeyOrganB2-macOS-Universal.zip\` (VST3 + AU + Standalone)"
