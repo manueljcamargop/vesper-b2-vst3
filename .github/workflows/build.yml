@@ -60,9 +60,11 @@ jobs:
           Copy-Item LICENSE, CREDITS.md, README.md dist/win-stage/
           Compress-Archive -Path dist/win-stage/* -DestinationPath dist/DonKeyOrganB2-Windows-x64.zip -Force
 
-      - name: Package macOS zip
+      - name: Package macOS .pkg & zip
         if: runner.os == 'macOS'
         run: |
+          chmod +x installer/mac/make-mac-pkg.sh
+          ./installer/mac/make-mac-pkg.sh
           mkdir -p dist/mac-stage
           cp -R "build/VesperB2_artefacts/Release/VST3/Don-Key Organ B-2.vst3" dist/mac-stage/
           cp -R "build/VesperB2_artefacts/Release/AU/Don-Key Organ B-2.component" dist/mac-stage/ || true
@@ -77,6 +79,7 @@ jobs:
           path: |
             dist/*.deb
             dist/*.tar.gz
+            dist/*.pkg
             dist/*.zip
 
   publish-release:
@@ -98,9 +101,9 @@ jobs:
           ls -lh release-files/
           gh release create "${GITHUB_REF_NAME}" release-files/* \
             --repo "${GITHUB_REPOSITORY}" \
-            --title "Don-Key Organ B-2 ${GITHUB_REF_NAME} (Linux .deb, Windows & macOS)" \
+            --title "Don-Key Organ B-2 ${GITHUB_REF_NAME} (macOS .pkg, Linux .deb & Windows)" \
             --notes "Instaladores oficiales de **Don-Key Organ B-2 ${GITHUB_REF_NAME}** (Hammond B-2 Open Source, GPLv3 + muestras CC0-1.0) por **Manuel Camargo — Don-Key Plugins**:
 
-          - **Linux (Debian/Ubuntu/Mint):** \`don-key-organ-b2_1.0.0_amd64.deb\` (\`sudo apt install ./don-key-organ-b2_1.0.0_amd64.deb\`) y \`DonKeyOrganB2-Linux-x64.tar.gz\`
-          - **Windows x64:** \`DonKeyOrganB2-Windows-x64.zip\` (VST3 + Standalone)
-          - **macOS Universal:** \`DonKeyOrganB2-macOS-Universal.zip\` (VST3 + AU + Standalone)"
+          - **macOS Universal (Apple Silicon + Intel):** \`DonKeyOrganB2-1.0.1-macOS.pkg\` (VST3 + AU + App) y \`DonKeyOrganB2-macOS-Universal.zip\`
+          - **Linux (Debian/Ubuntu/Mint):** \`don-key-organ-b2_1.0.1_amd64.deb\` (\`sudo apt install ./don-key-organ-b2_1.0.1_amd64.deb\`) y \`DonKeyOrganB2-Linux-x64.tar.gz\`
+          - **Windows x64:** \`DonKeyOrganB2-Windows-x64.zip\` (VST3 + Standalone)"
