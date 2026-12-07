@@ -1,0 +1,22 @@
+Instrumento virtual emulador del órgano electromecánico Hammond B-2 (1949–1954): generador de 91 ruedas fónicas a 60 Hz, 38 drawbars (Upper A#/B, Lower A#/B y Pedalboard), 24 teclas de preset de color invertido (C–B), Vibrato/Chorus Scanner (V1–C3) con tabletas independientes Swell/Great, interruptores Start/Run, pedal Swell, preamplificador a válvulas AO-28, Leslie 122 estéreo con IRs de gabinete y Spring Reverb.
+
+© 2026 Manuel Camargo — Don-Key Plugins.
+
+LICENCIA
+Don-Key Organ B-2 es software libre y gratuito: puedes usarlo, estudiarlo, modificarlo y compartirlo bajo los términos de la GNU General Public License, versión 3 (GPLv3). Quien distribuya el plugin o una versión modificada debe hacerlo con la misma licencia y entregando el código fuente.
+
+Se distribuye SIN NINGUNA GARANTÍA, ni siquiera la de comerciabilidad o idoneidad para un propósito particular.
+
+La música y grabaciones que hagas con Don-Key Organ B-2 son 100% tuyas y no quedan sujetas a esta licencia.
+
+Código fuente: https://github.com/manueljcamargop/vesper-b2-vst3
+
+SONIDOS (DOMINIO PÚBLICO — CC0-1.0)
+Todas las muestras incluidas (91 ruedas fónicas tw_01..tw_91, 12 muestras de Key Click click_01..click_12 y 2 respuestas impulsionales estéreo de gabinete Leslie 122) son obras originales dedicadas al dominio público bajo licencia Creative Commons Zero (CC0-1.0), generadas de forma determinista con tools/generate_samples.py.
+
+COMPONENTES DE TERCEROS
+• JUCE 8 — © Raw Material Software Limited. Usado bajo licencia GPLv3 (juce.com).
+• VST3 SDK — © Steinberg Media Technologies GmbH. VST es una marca registrada de Steinberg Media Technologies GmbH.
+• Reverb estéreo implementada con juce::dsp::Reverb (basada en Freeverb, dominio público).
+
+Don-Key Organ B-2 no está afiliado a Hammond Organ Company, Leslie, Steinberg ni Raw Material Software.

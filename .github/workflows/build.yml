@@ -1,0 +1,50 @@
+name: Build Vesper B-2 VST3 & Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            name: Linux-VST3
+          - os: windows-latest
+            name: Windows-VST3
+          - os: macos-latest
+            name: macOS-VST3-AU
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libxrandr-dev libxinerama-dev libxcursor-dev libgl1-mesa-dev libxext-dev libfreetype-dev libx11-dev
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3 & Tests
+        run: cmake --build build --config Release -j 4
+
+      - name: Run DSP & Sample Integrity Tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Upload built plugin artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            build/VesperB2_artefacts/Release/VST3/
+            build/VesperB2_artefacts/Release/Standalone/
+            build/VesperB2_artefacts/Release/AU/
