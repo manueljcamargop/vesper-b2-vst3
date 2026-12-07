@@ -106,8 +106,8 @@ void DrawbarControl::paint (juce::Graphics& g)
 
     // Engraved footage label & current step badge
     g.setColour (textCol);
-    g.setFont (juce::FontOptions (8.5f, juce::Font::bold));
-    g.drawText (footage, capRect.reduced (1.0f), juce::Justification::centred, false);
+    g.setFont (juce::FontOptions (footage.containsChar ('\n') ? 7.2f : 8.5f, juce::Font::bold));
+    g.drawFittedText (footage, capRect.reduced (1.0f).toNearestInt(), juce::Justification::centred, 2);
 }
 
 void DrawbarControl::setStepFromY (float y)

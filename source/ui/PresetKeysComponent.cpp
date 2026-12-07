@@ -76,9 +76,9 @@ void PresetKeysComponent::paint (juce::Graphics& g)
         auto r = k.rect;
         if (isLatched) r = r.translated (0.0f, 2.5f);
 
-        g.setColour (isLatched ? Palette::ebonyHighlight : Palette::ebony);
+        g.setColour (isLatched ? juce::Colour (0xff3a3128) : juce::Colour (0xff23201d));
         g.fillRoundedRectangle (r, 2.0f);
-        g.setColour (isLatched ? Palette::amberLamp : juce::Colours::black);
+        g.setColour (isLatched ? Palette::amberLamp : juce::Colour (0xff4a433b));
         g.drawRoundedRectangle (r, 2.0f, isLatched ? 1.5f : 0.9f);
 
         g.setColour (isLatched ? Palette::amberLamp : Palette::ivoryShadow.withAlpha (0.7f));

@@ -8,7 +8,7 @@ namespace vesper
 
 namespace
 {
-constexpr const char* kFootLabels[9] = { "16'", "5\xE2\x85\x93'", "8'", "4'", "2\xE2\x85\x94'", "2'", "1\xE2\x85\x97'", "1\xE2\x85\x93'", "1'" };
+constexpr const char* kFootLabels[9] = { "16'", "5\n1/3'", "8'", "4'", "2\n2/3'", "2'", "1\n3/5'", "1\n1/3'", "1'" };
 constexpr ui::DrawbarCapColor kCapColors[9] = {
     ui::DrawbarCapColor::Brown,
     ui::DrawbarCapColor::Brown,
@@ -291,7 +291,8 @@ void VesperB2AudioProcessorEditor::showCreditsDialog()
 
             g.setColour (ui::Palette::ivoryShadow);
             g.setFont (juce::FontOptions (11.5f, juce::Font::plain));
-            g.drawText ("© 2026 Manuel Camargo — Don-Key Plugins (GPLv3 / CC0-1.0)", 16, 132, getWidth() - 32, 18, juce::Justification::centred, false);
+            g.drawText (juce::String (juce::CharPointer_UTF8 ("\xC2\xA9 2026 Manuel Camargo \xE2\x80\x94 Don-Key Plugins (GPLv3 / CC0-1.0)")),
+                        16, 132, getWidth() - 32, 18, juce::Justification::centred, false);
         }
 
     private:
@@ -302,7 +303,7 @@ void VesperB2AudioProcessorEditor::showCreditsDialog()
 
     juce::DialogWindow::LaunchOptions opts;
     opts.content.setOwned (new CreditsContent (logoImage));
-    opts.dialogTitle = "Don-Key Organ B-2 — Créditos y Licencia";
+    opts.dialogTitle = juce::String (juce::CharPointer_UTF8 ("Don-Key Organ B-2 \xE2\x80\x94 Cr\xC3\xA9" "ditos y Licencia"));
     opts.dialogBackgroundColour = ui::Palette::walnutDark;
     opts.escapeKeyTriggersCloseButton = true;
     opts.useNativeTitleBar = true;
@@ -338,7 +339,8 @@ void VesperB2AudioProcessorEditor::paint (juce::Graphics& g)
 
     g.setColour (ui::Palette::ivoryShadow);
     g.setFont (juce::FontOptions (9.5f, juce::Font::plain));
-    g.drawText ("HAMMOND B-2 CONSOLE  •  MANUEL CAMARGO", 62, 28, 280, 14, juce::Justification::centredLeft, false);
+    g.drawText (juce::String (juce::CharPointer_UTF8 ("HAMMOND B-2 CONSOLE  \xE2\x80\xA2  MANUEL CAMARGO")),
+                62, 28, 280, 14, juce::Justification::centredLeft, false);
 
     // Drawbar Recessed Bed (Matte Black Deck) & Carved Walnut Louver Vents (above deck, matching reference)
     for (int v = 0; v < 2; ++v)
@@ -358,24 +360,24 @@ void VesperB2AudioProcessorEditor::paint (juce::Graphics& g)
     const int uPre = static_cast<int> (std::lround (audioProcessor.getAPVTS().getRawParameterValue ("upperPreset")->load()));
     const int lPre = static_cast<int> (std::lround (audioProcessor.getAPVTS().getRawParameterValue ("lowerPreset")->load()));
 
-    auto drawBankHeader = [&] (juce::Rectangle<float> r, const juce::String& title, bool active)
+    auto drawBankHeader = [&] (juce::Rectangle<float> r, const juce::String& title, bool active, bool showLiveTag)
     {
         g.setColour (active ? ui::Palette::amberLamp : ui::Palette::ivoryShadow.withAlpha (0.75f));
         g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-        g.drawText (title + (active ? " [LIVE]" : ""), r.withHeight (17.0f), juce::Justification::centred, false);
+        g.drawText (title + ((active && showLiveTag) ? " [LIVE]" : ""), r.withHeight (17.0f), juce::Justification::centred, false);
 
-        if (active)
+        if (active && showLiveTag)
         {
             g.setColour (ui::Palette::amberLamp.withAlpha (0.4f));
             g.drawRoundedRectangle (r, 3.0f, 1.0f);
         }
     };
 
-    drawBankHeader (upperABounds, "UPPER A#", uPre == 10);
-    drawBankHeader (upperBBounds, "UPPER B",  uPre == 11);
-    drawBankHeader (pedalBounds,  "PEDAL",    true);
-    drawBankHeader (lowerABounds, "LOWER A#", lPre == 10);
-    drawBankHeader (lowerBBounds, "LOWER B",  lPre == 11);
+    drawBankHeader (upperABounds, "UPPER A#", uPre == 10, true);
+    drawBankHeader (upperBBounds, "UPPER B",  uPre == 11, true);
+    drawBankHeader (pedalBounds,  "PEDAL",    true,       false);
+    drawBankHeader (lowerABounds, "LOWER A#", lPre == 10, true);
+    drawBankHeader (lowerBBounds, "LOWER B",  lPre == 11, true);
 
     // Pedalboard label & Don-Key Plugins footer credit on bottom-left
     const auto pedLabelArea = juce::Rectangle<float> (12.0f, static_cast<float> (pedalKeyboard.getY()),
@@ -386,7 +388,8 @@ void VesperB2AudioProcessorEditor::paint (juce::Graphics& g)
     g.drawText ("25-NOTE PEDALBOARD (C2-C4)", pedLabelArea.withHeight (22.0f), juce::Justification::centred, false);
     g.setColour (ui::Palette::ivoryShadow);
     g.setFont (juce::FontOptions (8.5f, juce::Font::plain));
-    g.drawText ("© 2026 Don-Key Plugins (GPLv3)", pedLabelArea.withTop (pedLabelArea.getY() + 20.0f), juce::Justification::centred, false);
+    g.drawText (juce::String (juce::CharPointer_UTF8 ("\xC2\xA9 2026 Don-Key Plugins (GPLv3)")),
+                pedLabelArea.withTop (pedLabelArea.getY() + 20.0f), juce::Justification::centred, false);
 }
 
 } // namespace vesper
