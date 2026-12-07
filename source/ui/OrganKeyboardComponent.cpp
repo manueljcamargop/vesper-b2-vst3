@@ -69,31 +69,34 @@ void OrganKeyboardComponent::paint (juce::Graphics& g)
     buildLayout (boxes);
     const auto& eng = processor.getEngine();
 
-    // Natural waterfall keys
+    // Piano-style ivory keys
     for (const auto& nb : boxes)
     {
         if (nb.isBlack) continue;
         const bool down = eng.isKeyDown (manual, nb.midiNote - 36);
         auto r = nb.rect;
-        if (down) r = r.translated (0.0f, 1.5f);
+        if (down) r = r.translated (0.0f, 2.0f);
 
-        g.setColour (down ? Palette::brassBright : Palette::ivory);
-        g.fillRoundedRectangle (r, 2.0f);
-        g.setColour (Palette::walnutDark.withAlpha (0.85f));
-        g.drawRoundedRectangle (r, 2.0f, 0.8f);
+        juce::ColourGradient keyGrad (down ? Palette::brassBright : juce::Colour (0xfffaf6ec),
+                                      r.getTopLeft(),
+                                      down ? Palette::brassMid : juce::Colour (0xffe5dcc6),
+                                      r.getBottomLeft(), false);
+        g.setGradientFill (keyGrad);
+        g.fillRoundedRectangle (r, 2.5f);
+        g.setColour (juce::Colour (0xff2c1a0e).withAlpha (0.85f));
+        g.drawRoundedRectangle (r, 2.5f, 0.9f);
 
-        // Mark C notes subtly
         if (nb.midiNote % 12 == 0)
         {
             const int oct = (nb.midiNote / 12) - 1;
             g.setColour (Palette::walnutDark.withAlpha (0.55f));
-            g.setFont (juce::FontOptions (7.5f, juce::Font::bold));
-            g.drawText ("C" + juce::String (oct), r.withTop (r.getBottom() - 12.0f),
+            g.setFont (juce::FontOptions (8.5f, juce::Font::bold));
+            g.drawText ("C" + juce::String (oct), r.withTop (r.getBottom() - 16.0f),
                         juce::Justification::centred, false);
         }
     }
 
-    // Sharp keys
+    // Piano-style glossy ebony sharp keys
     for (const auto& nb : boxes)
     {
         if (! nb.isBlack) continue;
@@ -101,13 +104,19 @@ void OrganKeyboardComponent::paint (juce::Graphics& g)
         auto r = nb.rect;
         if (down) r = r.translated (0.0f, 1.5f);
 
-        g.setColour (juce::Colours::black.withAlpha (0.45f));
-        g.fillRoundedRectangle (r.translated (0.6f, 1.4f), 1.8f);
+        g.setColour (juce::Colours::black.withAlpha (0.55f));
+        g.fillRoundedRectangle (r.translated (1.0f, 2.0f), 2.0f);
 
-        g.setColour (down ? Palette::amberLamp : Palette::ebony);
-        g.fillRoundedRectangle (r, 1.8f);
+        juce::ColourGradient blkGrad (down ? Palette::amberLamp : juce::Colour (0xff343230),
+                                      r.getTopLeft(),
+                                      down ? Palette::brassMid : juce::Colour (0xff121110),
+                                      r.getBottomLeft(), false);
+        g.setGradientFill (blkGrad);
+        g.fillRoundedRectangle (r, 2.0f);
+        g.setColour (juce::Colours::white.withAlpha (0.14f));
+        g.drawLine (r.getX() + 2.0f, r.getY() + 2.0f, r.getX() + 2.0f, r.getBottom() - 6.0f, 1.0f);
         g.setColour (juce::Colours::black);
-        g.drawRoundedRectangle (r, 1.8f, 0.7f);
+        g.drawRoundedRectangle (r, 2.0f, 0.8f);
     }
 }
 

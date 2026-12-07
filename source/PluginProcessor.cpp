@@ -126,7 +126,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout VesperB2AudioProcessor::crea
 
     params.push_back (std::make_unique<juce::AudioParameterChoice> (
         juce::ParameterID { "midiMode", 1 }, "MIDI Routing",
-        juce::StringArray { "Split Keyboard", "Multi-Ch (1/2/3)", "Upper Only" }, 0));
+        juce::StringArray { "Split Keyboard", "Multi-Ch (1/2/3)", "Upper Only" }, 2));
     params.push_back (std::make_unique<juce::AudioParameterInt> (
         juce::ParameterID { "splitNote", 1 }, "Split Note", 36, 84, 60));
 
