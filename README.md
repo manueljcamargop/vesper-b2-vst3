@@ -37,7 +37,7 @@
 - CMake >= 3.22 y compilador C++17 (`g++`, `clang++`, MSVC o Xcode).
 - En Ubuntu/Debian:
   ```bash
-  sudo apt-get install libasound2-dev libxrandr-dev libxinerama-dev libxcursor-dev libgl1-mesa-dev libxext-dev libfreetype-dev libx11-dev
+  sudo apt-get install libasound2-dev libxrandr-dev libxinerama-dev libxcursor-dev libgl1-mesa-dev libxext-dev libfreetype-dev libfontconfig1-dev libx11-dev
   ```
 
 ### Compilar VST3, Standalone y Tests
